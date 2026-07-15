@@ -1,103 +1,137 @@
 # 🇧🇩 Bangladesh Travel Explorer
 
-দেশের ভেতরের ভ্রমণ স্পট আবিষ্কার করুন — একটি ফুল-স্ট্যাক TypeScript ভ্রমণ আবিষ্কার প্ল্যাটফর্ম।
+> Discover travel spots across Bangladesh — a full-stack TypeScript travel discovery platform.
 
-## Tech Stack
+A production-ready full-stack web application where users can discover tourist spots across Bangladesh (hills, beaches, waterfalls, historical sites, tea gardens), leave reviews, and add places they've visited themselves.
 
-- **Frontend:** Next.js 14 (App Router), TypeScript, Tailwind CSS, Recharts, React Hook Form + Zod
-- **Backend:** Next.js API Routes, TypeScript
-- **Database:** MongoDB + Mongoose
-- **Auth:** JWT (HttpOnly cookies), bcrypt password hashing
+---
 
-## Features
+## ✨ Features
 
-- Public home page with hero search, categories, featured spots, live stats chart, testimonials, blog highlights, newsletter and CTA sections
-- `/explore` — search, multi-field filtering (category, division, rating), sorting, pagination, skeleton loaders
-- `/spots/[id]` — public details page with image gallery, key info, reviews & ratings, related spots
-- JWT-based auth with demo login, protected `/spots/add` and `/spots/manage` routes (middleware-guarded)
-- Full CRUD for travel spots + reviews with server-side validation (Zod)
-- Seed script with 13 real Bangladeshi travel spots and demo accounts
+- 🏠 **Home page** — hero image slider, categories, featured spots, live statistics with Recharts, testimonials, blog highlights, newsletter
+- 🔍 **Explore page** — search, multi-field filtering (category, division, rating), sorting, pagination, skeleton loaders
+- 📍 **Details page** — image gallery, key information, reviews & ratings, related spots — fully public access
+- 🔐 **JWT authentication** — register/login, HttpOnly cookies, demo login button, bcrypt password hashing
+- ➕ **Protected routes** — `/spots/add` (add a spot) and `/spots/manage` (manage your spots) — guarded by middleware
+- ⭐ **Review system** — average rating automatically recalculated on every new review (MongoDB aggregation pipeline)
+- 📄 **Additional pages** — About, Contact, Blog, Privacy Policy, Terms of Service
 
-## Getting Started
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Frontend** | Next.js 14 (App Router), TypeScript, Tailwind CSS, Recharts |
+| **Forms** | React Hook Form + Zod validation |
+| **Backend** | Next.js API Routes, TypeScript |
+| **Database** | MongoDB + Mongoose |
+| **Auth** | JWT (jsonwebtoken + jose), bcrypt, HttpOnly cookies |
+| **Icons** | Lucide React |
+
+---
+
+## 📁 Project Structure
+
+```
+src/
+├── app/
+│   ├── api/                    → REST API endpoints
+│   │   ├── auth/{register,login,logout,me}/
+│   │   └── spots/{route,[id],my-spots,[id]/reviews}/
+│   ├── spots/[id]/              → public spot details page
+│   ├── spots/add/                → protected: add a spot
+│   ├── spots/manage/              → protected: manage your spots
+│   └── explore/, login/, register/, about/, contact/, blog/, privacy/, terms/
+├── components/
+│   ├── layout/                  → Navbar, Footer
+│   ├── home/                     → all home page sections
+│   ├── spots/                     → SpotCard, FilterBar, ReviewsSection...
+│   └── ui/                        → Button, Input, Select, RatingStars
+├── lib/                         → db.ts, auth.ts, auth-edge.ts, validators.ts, AuthContext.tsx
+├── models/                      → Mongoose schemas (User, Spot, Review)
+├── data/spots-seed.ts            → seed data with real Bangladeshi travel spots
+├── scripts/seed.ts                → database seed script
+├── types/                        → shared TypeScript interfaces
+└── middleware.ts                  → route protection
+```
+
+---
+
+## 🚀 Running Locally
 
 ### 1. Install dependencies
-
 ```bash
 npm install
 ```
 
-### 2. Configure environment variables
+### 2. Set environment variables
+Copy `.env.example` to `.env.local` and fill it in:
 
-Copy `.env.example` to `.env.local` and fill in the values:
-
-```bash
-cp .env.example .env.local
+```env
+MONGODB_URI=mongodb+srv://<user>:<pass>@cluster0.xxxxx.mongodb.net/travel-explorer
+JWT_SECRET=your-long-random-secret-string
+JWT_EXPIRES_IN=7d
+NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 
-| Variable | Description |
-|---|---|
-| `MONGODB_URI` | Your MongoDB connection string (Atlas or local) |
-| `JWT_SECRET` | A long random string used to sign JWTs |
-| `JWT_EXPIRES_IN` | Token lifetime, e.g. `7d` |
-| `NEXT_PUBLIC_APP_URL` | Base URL of the app (`http://localhost:3000` in dev) |
+> Create a free MongoDB Atlas cluster at: [mongodb.com/cloud/atlas/register](https://www.mongodb.com/cloud/atlas/register)
 
 ### 3. Seed the database
-
-This creates a demo user, demo admin, and 13 real Bangladeshi travel spots with sample reviews.
-
 ```bash
 npm run seed
 ```
+This creates a demo user, demo admin, and real Bangladeshi travel spots.
 
 ### 4. Run the dev server
-
 ```bash
 npm run dev
 ```
+Open your browser at **http://localhost:3000**
 
-Visit **http://localhost:3000**.
+---
 
-## Demo Credentials
+## 🔑 Demo Credentials
 
 | Role | Email | Password |
 |---|---|---|
 | User | `user@demo.com` | `user1234` |
 | Admin | `admin@demo.com` | `admin1234` |
 
-Use the **"Demo Login"** button on the `/login` page to auto-fill the user credentials.
+Click the **"Demo Login"** button on the `/login` page to auto-fill the user credentials.
 
-## Project Structure
+---
 
-```
-src/
-├── app/                  → Pages & API routes (App Router)
-│   ├── api/               → REST API endpoints
-│   ├── spots/[id]/        → Public spot details page
-│   ├── spots/add/         → Protected: add a spot
-│   ├── spots/manage/      → Protected: manage your spots
-│   ├── explore/, login/, register/, about/, contact/, blog/, privacy/, terms/
-├── components/
-│   ├── layout/            → Navbar, Footer
-│   ├── home/               → Landing page sections
-│   ├── spots/               → SpotCard, FilterBar, ReviewsSection, etc.
-│   └── ui/                  → Button, Input, Select, RatingStars
-├── lib/                   → db.ts, auth.ts, auth-edge.ts, validators.ts, AuthContext.tsx
-├── models/                → Mongoose schemas (User, Spot, Review)
-├── data/                  → Seed data (real Bangladesh travel spots)
-├── scripts/seed.ts         → DB seed script
-├── types/                 → Shared TypeScript interfaces
-└── middleware.ts           → Route protection for /spots/add & /spots/manage
-```
+## ☁️ Deploying to Vercel
 
-## Deployment (Vercel)
+1. Push the code to GitHub
+2. Sign in to [vercel.com](https://vercel.com) with GitHub → **"Add New Project"** → import the repo
+3. Under **Settings → Environment Variables**, add the 4 variables from `.env.local` (⚠️ `NEXT_PUBLIC_APP_URL` must be your actual Vercel URL, not `localhost`)
+4. Click **Deploy**
+5. After the first deploy, update `NEXT_PUBLIC_APP_URL` with the URL Vercel gives you and **Redeploy**
 
-1. Push this repo to GitHub.
-2. Import the project on [vercel.com](https://vercel.com).
-3. Add the environment variables from `.env.example` in the Vercel project settings.
-4. Deploy. Run `npm run seed` locally (pointed at your production `MONGODB_URI`) once to populate the database.
+---
 
-## Notes
+## 🧩 API Endpoints
 
-- Images are referenced via Unsplash URLs for the seed data; the "Add Spot" form accepts any public image URL.
-- Passwords are hashed with bcrypt; JWTs are stored in HttpOnly cookies (not accessible to client-side JS).
-- Middleware uses `jose` (Edge-compatible) to verify tokens for route protection, while API routes use `jsonwebtoken` (Node runtime).
+| Method | Endpoint | Description | Access |
+|---|---|---|---|
+| POST | `/api/auth/register` | Register a new user | Public |
+| POST | `/api/auth/login` | Log in | Public |
+| POST | `/api/auth/logout` | Log out | Private |
+| GET | `/api/spots` | List spots with filter/sort/pagination | Public |
+| GET | `/api/spots/:id` | Get spot details | Public |
+| POST | `/api/spots` | Add a new spot | Private |
+| GET | `/api/spots/my-spots` | Get the current user's spots | Private |
+| DELETE | `/api/spots/:id` | Delete a spot (owner/admin) | Private |
+| GET/POST | `/api/spots/:id/reviews` | View/add reviews | Public/Private |
+
+---
+
+## 📝 License
+
+This project was built for educational and portfolio purposes. Free to use, modify, and extend.
+
+---
+
+<p align="center">Made with ❤️ in Sylhet, Bangladesh</p>
