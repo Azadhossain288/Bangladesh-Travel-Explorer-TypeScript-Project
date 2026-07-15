@@ -46,7 +46,8 @@ export function getUserFromRequest(req: NextRequest): JwtPayload | null {
 export const AUTH_COOKIE_OPTIONS = {
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
-  sameSite: "lax" as const,
+  
+  sameSite: process.env.NODE_ENV === "production" ? 'none' : 'lax', 
   path: "/",
-  maxAge: 60 * 60 * 24 * 7, // 7 days
+  maxAge: 60 * 60 * 24 * 7,
 };
