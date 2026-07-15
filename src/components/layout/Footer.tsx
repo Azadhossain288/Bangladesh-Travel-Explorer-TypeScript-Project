@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { Compass, Facebook, Instagram, Youtube, Mail, Phone, MapPin } from "lucide-react";
-
+import { Github, Facebook, Instagram, Mail, Phone, MapPin } from "lucide-react";
 export default function Footer() {
   return (
     <footer className="mt-16 border-t border-slate-800 bg-navy-700 text-slate-300">
@@ -18,15 +17,13 @@ export default function Footer() {
             বাংলাদেশের প্রতিটি কোণের ভ্রমণ স্পট আবিষ্কার করুন, রিভিউ পড়ুন এবং নিজের ভ্রমণ কাহিনী শেয়ার করুন।
           </p>
           <div className="mt-5 flex gap-3">
-            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-600 hover:bg-primary transition-colors">
+            <a href="https://github.com/Azadhossain288" target="_blank" rel="noopener noreferrer" className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-600 hover:bg-primary transition-colors">
+              <Github size={16} />
+            </a>
+            <a href="https://web.facebook.com/md.azad.457002" target="_blank" rel="noopener noreferrer" className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-600 hover:bg-primary transition-colors">
               <Facebook size={16} />
             </a>
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-600 hover:bg-primary transition-colors">
-              <Instagram size={16} />
-            </a>
-            <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy-600 hover:bg-primary transition-colors">
-              <Youtube size={16} />
-            </a>
+           
           </div>
         </div>
 
@@ -61,11 +58,11 @@ export default function Footer() {
             </li>
             <li className="flex items-center gap-2">
               <Phone size={16} className="text-primary-400" />
-              <a href="tel:+8801700000000" className="hover:text-primary-400">+৮৮০ ১৭০০-০০০০০০</a>
+              <a href="tel:+8801700000000" className="hover:text-primary-400">+880 1628893299</a>
             </li>
             <li className="flex items-center gap-2">
               <Mail size={16} className="text-primary-400" />
-              <a href="mailto:hello@travelexplorer.bd" className="hover:text-primary-400">hello@travelexplorer.bd</a>
+              <a href="mailto:hello@travelexplorer.bd" className="hover:text-primary-400">azadhossain016288@gmail.com</a>
             </li>
           </ul>
         </div>
